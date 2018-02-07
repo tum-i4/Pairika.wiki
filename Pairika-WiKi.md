@@ -1,5 +1,3 @@
-Welcome to the Pairika wiki!
-
 ## Build OpenCV using CMake on Windows
 
 To configure CMake for building Open Source Computer Vision Library, please follow the below steps:
