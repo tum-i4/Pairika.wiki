@@ -1,6 +1,20 @@
+## Table of Contents
+- [Build OpenCV using CMake](#build-opencv-using-cmake-on-windows)
+  - [Configuration and Generation](#configuration-and-generation)
+  - [Build Group Details](#build-group-details)
+  - [ENABLE and INSTALL Group Details](#enable-and-install-group-details)
+  - [OPENCV Group Details](#opencv-group-details)
+  - [WITH Group Details](#with-group-details)
+- [Failure Diagnosis In a Nutshell](#failure-diagnosis-in-a-nutshell)
+  - [Requirements](#requirements)
+  - [Generate Hit Spectra](#generate-hit-spectra)
+  - [Clustering And Fault Localization](#clustering-and-fault-localization)
+
 ## Build OpenCV using CMake on Windows
 
 To configure CMake for building Open Source Computer Vision Library, please follow the below steps:
+
+### Configuration and Generation
 
 * At first download the desired release version of OpenCV from [here](https://opencv.org/releases.html) and unzip it in **C:\\** or any other drives. In this tutorial, we will show the CMake configuration process for the latest release of the OpenCV library (**Release version 3.4.0**).
 
@@ -42,7 +56,7 @@ N.B. [Doxygen](http://www.stack.nl/~dimitri/doxygen/) is needed for building the
 
 <kbd><img src="https://raw.githubusercontent.com/tum-i22/Pairika/master/Assets/WiKi%20Page/build_group.JPG"></kbd>
 
-### ENABLE and INSTALL Group
+### ENABLE and INSTALL Group Details
 1. Check ENABLE_SOLUTION_FOLDERS.
 2. Check INSTALL_C_EXAMPLES and INSTALL_TESTS.
 
@@ -68,3 +82,49 @@ Checked the following Items (15 in total):
 * WITH_TIFF
 * WITH_VFW
 * WITH_WIN32UI
+
+## Failure Diagnosis In a Nutshell
+In this research, We've used [Aletheia](https://github.com/tum-i22/Aletheia) framework for the failure diagnosis. 
+
+### Requirements
+- [Matlab Runtime 2016a](https://de.mathworks.com/products/compiler/matlab-runtime.html)
+- [OpenCppCoverage Tool](https://github.com/OpenCppCoverage/OpenCppCoverage)
+
+### Generate Hit Spectra
+
+Aletheia provides with Data Generation by creating Hit Spectra for different modules of OpenCV. By default, the hit spectra files are stored in **C:\\** drive. The general command to generate Hit Spectra is given below: 
+
+```bash
+Aletheia.exe do=GenerateHitSpectra separator=; project_path=path_to*.vcxproj file source_directory=path_to_source degreeofparallelism=12 gtest_path=path_to_gtest.exe
+```
+For instance, the command for generating hitspectra for the opencv_core module will be : 
+
+```bash
+Aletheia.exe do=GenerateHitSpectra separator=, project_path=C:\opencv-3.4.0\opencv 3.4.0\build\modules\core\opencv_test_core.vcxproj source_directory=C:\opencv-3.4.0\opencv-3.4.0\modules\core gtest_path=C:\opencv-3.4.0\opencv-3.4.0\build\bin\Release\opencv_test_core.exe
+```
+
+### Clustering And Fault Localization
+
+General command for clustering on a hit spectrum :
+
+```bash
+Aletheia.exe do=cluster separator=, input_path=path_to_your_data.csv clustering_method=maxclust linkage_method=average linkage_metric=euclidean
+```
+Sample command to do fault localization :
+
+```bash
+Aletheia.exe do=faultLocalization separator=; input_path=path_to_your_data.csv ranking_metric=Tarantula
+```
+Several ranking metrics can be used for fault localization. Aletheia framework allows the following ranking metrics: 
+
+* Dstar1
+* Dstar2
+* Dstar3
+* Dstar4
+* Jaccard
+* Tarantula
+* Ochiai.
+
+If you do not choose any ranking metric, Jaccard will be used as the default. 
+
+[*Read more about Aletheia*](https://github.com/tum-i22/Aletheia).
