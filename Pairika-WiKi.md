@@ -23,11 +23,11 @@ To configure CMake for building Open Source Computer Vision Library, please foll
 <table>
 <tr>
 <td>
-<img style="display:block" width="100%" height="100%" src="https://raw.githubusercontent.com/tum-i22/Pairika/master/Assets/WiKi%20Page/default_compiler.JPG"/>
+<img style="display:block" width="100%" height="75%" src="https://raw.githubusercontent.com/tum-i22/Pairika/master/Assets/WiKi%20Page/default_compiler.JPG"/>
 </td>
 
 <td>
-<img style="display:block" width="100%" height="100%" src="https://raw.githubusercontent.com/tum-i22/Pairika/master/Assets/WiKi%20Page/vs_compiler_list.JPG"/>
+<img style="display:block" width="100%" height="75%" src="https://raw.githubusercontent.com/tum-i22/Pairika/master/Assets/WiKi%20Page/vs_compiler_list.JPG"/>
 </td>
 </tr>
 </table>
