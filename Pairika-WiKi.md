@@ -20,19 +20,7 @@ To configure CMake for building Open Source Computer Vision Library, please foll
 
 * Press the _Configure_ button. After pressing that, a window shows up, letting you specify the compiler and IDE you want to use. Pick Visual Studio 14, 32-bit or 64-bit according to your Matlab version. Select also _Use default native compilers_ and click Finish.
 
-<table>
-<tr>
-<td>
-<img style="display:block" width="100%" height="75%" src="https://raw.githubusercontent.com/tum-i22/Pairika/master/Assets/WiKi%20Page/default_compiler.JPG"/>
-</td>
-
-<td>
-<img style="display:block" width="100%" height="75%" src="https://raw.githubusercontent.com/tum-i22/Pairika/master/Assets/WiKi%20Page/vs_compiler_list.JPG"/>
-</td>
-</tr>
-</table>
-
-
+<img src="https://raw.githubusercontent.com/tum-i22/Pairika/master/Assets/WiKi%20Page/vs_compiler_list.JPG">
 
 * CMake will begin to run and based on the system variables it will try to accordingly locate as many packages as possible.
 
