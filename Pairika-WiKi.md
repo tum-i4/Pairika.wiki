@@ -5,6 +5,7 @@
   - [ENABLE and INSTALL Group Details](#enable-and-install-group-details)
   - [OPENCV Group Details](#opencv-group-details)
   - [WITH Group Details](#with-group-details)
+  - [Adding opencv_extra module for additional test data](#Adding-opencv_extra)
 - [Failure Diagnosis In a Nutshell](#failure-diagnosis-in-a-nutshell)
   - [Requirements](#requirements)
   - [Generate Hit Spectra](#generate-hit-spectra)
@@ -82,6 +83,12 @@ Checked the following Items (15 in total):
 * WITH_TIFF
 * WITH_VFW
 * WITH_WIN32UI
+
+### Adding opencv_extra
+* Download [opencv_extra](https://github.com/opencv/opencv_extra) from GitHub. Unzip it in the required folder of OpenCV (e.g., **C:\opencv-3.4.0\opencv_extra**)
+* In your system variable settings, create a new environment variable named as **OPENCV_TEST_DATA_PATH**
+* Set the value of that environment variable to <path to opencv_extra/testdata> (e.g., **C:\opencv-3.4.0\opencv_extra\testdata**)
+* Now additional test data from opencv_extra will be used for executing test suits. 😊 
 
 ## Failure Diagnosis In a Nutshell
 In this research, We've used [Aletheia](https://github.com/tum-i22/Aletheia) framework for the failure diagnosis. 
